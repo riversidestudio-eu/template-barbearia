@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Template Base | Barbearia</title>
+    <meta
+      name="description"
+      content="Template base de barbearia para apresentação comercial, com WhatsApp, formulário, preços, galeria, FAQ e localização."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0a0b0d;
+        --bg-soft: #121419;
+        --panel: rgba(18, 20, 25, 0.88);
+        --text: #f5f1e8;
+        --muted: #c7bfaf;
+        --gold: #d5b06b;
+        --gold-soft: rgba(213, 176, 107, 0.15);
+        --line: rgba(255, 255, 255, 0.08);
+        --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        --radius-xl: 28px;
+        --radius-lg: 22px;
+        --radius-md: 16px;
+        --max: 1180px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(213, 176, 107, 0.08), transparent 24%),
+          linear-gradient(180deg, #090a0c 0%, #0e1014 100%);
+        color: var(--text);
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+      }
+
+      .container {
+        width: min(calc(100% - 32px), var(--max));
+        margin: 0 auto;
+      }
+
+      .section-kicker {
+        color: var(--gold);
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        font-size: 0.75rem;
+      }
+
+      .section-title,
+      .brand-name,
+      .hero-title,
+      .card-title,
+      .faq-question,
+      .cta-title {
+        font-family: "Cormorant Garamond", Georgia, serif;
+      }
+
+      .section-title {
+        margin: 10px 0 0;
+        font-size: clamp(2rem, 4vw, 3.3rem);
+        line-height: 0.98;
+      }
+
+      .section-copy {
+        max-width: 60ch;
+        margin-top: 14px;
+        color: rgba(245, 241, 232, 0.75);
+        line-height: 1.75;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(10, 11, 13, 0.78);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .topbar-inner {
+        min-height: 78px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .brand-logo {
+        width: 42px;
+        height: 42px;
+        border-radius: 999px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        flex-shrink: 0;
+      }
+
+      .brand-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .brand-kicker {
+        color: var(--gold);
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        font-size: 0.72rem;
+      }
+
+      .brand-name {
+        font-size: 1.55rem;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+      }
+
+      nav a {
+        color: rgba(245, 241, 232, 0.84);
+        font-size: 0.95rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 50px;
+        padding: 0 20px;
+        border-radius: 999px;
+        font-weight: 700;
+        transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+        border: 1px solid transparent;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--gold), #ebca8f);
+        color: #111;
+        box-shadow: 0 12px 28px rgba(213, 176, 107, 0.22);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.03);
+        border-color: rgba(255, 255, 255, 0.1);
+        color: var(--text);
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgba(8, 9, 11, 0.94) 0%, rgba(8, 9, 11, 0.74) 48%, rgba(8, 9, 11, 0.55) 100%),
+          var(--hero-image) center/cover no-repeat;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        height: 180px;
+        background: linear-gradient(180deg, transparent, rgba(10, 11, 13, 1));
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        min-height: 86vh;
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 36px;
+        align-items: center;
+        padding: 80px 0 90px;
+      }
+
+      .hero-kicker {
+        color: var(--gold);
+        text-transform: uppercase;
+        letter-spacing: 0.24em;
+        font-size: 0.75rem;
+      }
+
+      .hero-title {
+        margin: 18px 0 0;
+        font-size: clamp(3rem, 6vw, 5.3rem);
+        line-height: 0.92;
+        max-width: 10ch;
+      }
+
+      .hero-copy {
+        max-width: 58ch;
+        margin-top: 20px;
+        color: rgba(245, 241, 232, 0.8);
+        line-height: 1.8;
+      }
+
+      .hero-note {
+        margin-top: 18px;
+        display: inline-block;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: rgba(245, 241, 232, 0.82);
+        font-size: 0.9rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 28px;
+      }
+
+      .hero-side {
+        background: var(--panel);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: var(--radius-xl);
+        padding: 28px;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-side-title {
+        margin: 0;
+        font-size: 1.7rem;
+        font-family: "Cormorant Garamond", Georgia, serif;
+      }
+
+      .hero-side-copy {
+        margin-top: 10px;
+        color: rgba(245, 241, 232, 0.72);
+        line-height: 1.7;
+      }
+
+      .info-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .info-item {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .info-item:last-child {
+        border-bottom: 0;
+      }
+
+      .info-label {
+        color: rgba(245, 241, 232, 0.65);
+      }
+
+      .info-value {
+        font-weight: 700;
+        text-align: right;
+      }
+
+      section {
+        padding: 88px 0;
+      }
+
+      .grid-3,
+      .grid-2,
+      .services-grid,
+      .gallery-grid,
+      .testimonials-grid,
+      .pricing-grid,
+      .contact-grid {
+        display: grid;
+        gap: 20px;
+      }
+
+      .services-grid,
+      .pricing-grid,
+      .gallery-grid,
+      .testimonials-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .grid-2,
+      .contact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: var(--radius-lg);
+        padding: 26px;
+        box-shadow: var(--shadow);
+      }
+
+      .card-title {
+        margin: 18px 0 8px;
+        font-size: 1.55rem;
+      }
+
+      .card-text {
+        margin: 0;
+        line-height: 1.72;
+        color: rgba(245, 241, 232, 0.72);
+      }
+
+      .service-price,
+      .price-value {
+        color: var(--gold);
+        font-weight: 800;
+      }
+
+      .gallery-card {
+        padding: 0;
+        overflow: hidden;
+        min-height: 300px;
+      }
+
+      .gallery-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .testimonial-name {
+        margin-top: 18px;
+        font-weight: 700;
+      }
+
+      .stars {
+        color: var(--gold);
+        letter-spacing: 0.15em;
+        font-size: 0.95rem;
+      }
+
+      .price-card {
+        position: relative;
+      }
+
+      .price-badge {
+        display: inline-block;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: var(--gold-soft);
+        color: var(--gold);
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+      }
+
+      .price-value {
+        margin-top: 18px;
+        font-size: 2rem;
+      }
+
+      .price-list {
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 10px;
+        color: rgba(245, 241, 232, 0.76);
+      }
+
+      .faq-list {
+        display: grid;
+        gap: 14px;
+        margin-top: 28px;
+      }
+
+      .faq-item {
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 18px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .faq-question {
+        width: 100%;
+        border: 0;
+        background: transparent;
+        color: var(--text);
+        text-align: left;
+        padding: 18px 20px;
+        font-size: 1.35rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .faq-answer {
+        display: none;
+        padding: 0 20px 20px;
+        color: rgba(245, 241, 232, 0.74);
+        line-height: 1.75;
+      }
+
+      .faq-item.active .faq-answer {
+        display: block;
+      }
+
+      .map-wrap {
+        overflow: hidden;
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        min-height: 380px;
+        box-shadow: var(--shadow);
+      }
+
+      .map-wrap iframe {
+        width: 100%;
+        height: 100%;
+        min-height: 380px;
+        border: 0;
+        display: block;
+        filter: grayscale(1) contrast(1.05) brightness(0.9);
+      }
+
+      .booking-form {
+        display: grid;
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .field {
+        display: grid;
+        gap: 8px;
+      }
+
+      .field label {
+        color: rgba(245, 241, 232, 0.8);
+        font-size: 0.95rem;
+      }
+
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text);
+      }
+
+      .field textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .helper {
+        margin-top: 12px;
+        color: rgba(245, 241, 232, 0.62);
+        font-size: 0.92rem;
+      }
+
+      .cta-box {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 24px;
+        align-items: center;
+        padding: 32px;
+        background: linear-gradient(135deg, rgba(213, 176, 107, 0.14), rgba(255, 255, 255, 0.03));
+        border: 1px solid rgba(213, 176, 107, 0.18);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow);
+      }
+
+      .cta-title {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 0.96;
+      }
+
+      .cta-copy {
+        margin-top: 12px;
+        color: rgba(245, 241, 232, 0.76);
+        line-height: 1.7;
+      }
+
+      .floating-whatsapp {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        width: 58px;
+        height: 58px;
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, #1fa855, #27d366);
+        color: white;
+        font-size: 1.25rem;
+        box-shadow: var(--shadow);
+        z-index: 60;
+      }
+
+      footer {
+        padding: 28px 0 40px;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        color: rgba(245, 241, 232, 0.6);
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      @media (max-width: 1080px) {
+        .hero-inner,
+        .grid-2,
+        .contact-grid,
+        .cta-box {
+          grid-template-columns: 1fr;
+        }
+
+        .services-grid,
+        .gallery-grid,
+        .testimonials-grid,
+        .pricing-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 760px) {
+        nav {
+          display: none;
+        }
+
+        .hero-inner {
+          min-height: auto;
+          padding: 54px 0 72px;
+        }
+
+        .services-grid,
+        .gallery-grid,
+        .testimonials-grid,
+        .pricing-grid {
+          grid-template-columns: 1fr;
+        }
+
+        section {
+          padding: 72px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      /*
+        =====================================================
+        TEMPLATE BASE DE BARBEARIA
+        =====================================================
+        COMO USAR:
+        1. Trocar os dados abaixo.
+        2. Não precisa mexer no restante do código.
+        3. Pode usar este arquivo apenas como mockup comercial.
+      */
+
+      const businessData = {
+        businessName: "Nome da Barbearia",
+        businessTagline: "Barbearia moderna com atendimento, estilo e presença.",
+        businessShortDescription:
+          "Aqui entra uma descrição curta do negócio. Exemplo: uma barbearia com foco em corte, barba e experiência premium para os clientes.",
+        locationShort: "Cidade / Zona",
+        address: "Rua Exemplo, 123 · Vila Nova de Gaia",
+        phoneDisplay: "+351 912 345 678",
+        phoneRaw: "351912345678",
+        whatsappRaw: "351912345678",
+        whatsappMessage: "Olá, gostava de fazer uma marcação.",
+        openingHours: "Seg–Sáb · 09:00 às 20:00",
+        logoUrl: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=300&q=80",
+        heroImage: "https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1800&q=80",
+        aboutTitle: "Sobre nós",
+        aboutText:
+          "Aqui entra uma apresentação simples da barbearia. Exemplo: a filosofia do espaço, o tipo de atendimento, diferenciais e o ambiente que o cliente vai encontrar.",
+        mapsEmbed:
+          "https://www.google.com/maps?q=Vila%20Nova%20de%20Gaia&z=14&output=embed",
+        services: [
+          {
+            name: "Corte Tradicional",
+            price: "15€",
+            description: "Aqui entra uma breve descrição do serviço de corte."
+          },
+          {
+            name: "Barba",
+            price: "10€",
+            description: "Aqui entra uma breve descrição do serviço de barba."
+          },
+          {
+            name: "Corte + Barba",
+            price: "22€",
+            description: "Aqui entra uma breve descrição do combo principal."
+          }
+        ],
+        gallery: [
+          "https://images.unsplash.com/photo-1503951458645-643d53bfd90f?auto=format&fit=crop&w=1200&q=80",
+          "https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=900&q=80",
+          "https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=80"
+        ],
+        testimonials: [
+          {
+            name: "Cliente Exemplo 1",
+            text: "Aqui entra um testemunho curto sobre atendimento, qualidade e experiência.",
+            stars: "★★★★★"
+          },
+          {
+            name: "Cliente Exemplo 2",
+            text: "Aqui entra outro testemunho mostrando confiança e satisfação com o serviço.",
+            stars: "★★★★★"
+          },
+          {
+            name: "Cliente Exemplo 3",
+            text: "Aqui entra mais um testemunho para reforçar credibilidade e prova social.",
+            stars: "★★★★★"
+          }
+        ],
+        pricingPlans: [
+          {
+            label: "Serviço Base",
+            title: "Corte",
+            price: "15€",
+            items: ["Atendimento profissional", "Acabamento completo", "Tempo estimado de 30 min"]
+          },
+          {
+            label: "Mais pedido",
+            title: "Corte + Barba",
+            price: "22€",
+            items: ["Visual completo", "Maior valor percebido", "Ideal para destaque no mockup"]
+          },
+          {
+            label: "Premium",
+            title: "Experiência Completa",
+            price: "30€",
+            items: ["Corte + barba + toalha", "Experiência premium", "Exemplo de plano avançado"]
+          }
+        ],
+        faqs: [
+          {
+            question: "Como funcionam as marcações?",
+            answer: "Aqui você pode explicar se a marcação é feita por WhatsApp, telefone ou outro meio."
+          },
+          {
+            question: "Preciso marcar com antecedência?",
+            answer: "Aqui você pode dizer se é recomendado marcar antes ou se também aceitam clientes por ordem de chegada."
+          },
+          {
+            question: "Quais os serviços disponíveis?",
+            answer: "Aqui você pode resumir corte, barba, combo e outros serviços extras."
+          }
+        ]
+      };
+    </script>
+
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#top" class="brand">
+          <span class="brand-logo"><img id="brandLogo" alt="Logo da barbearia" /></span>
+          <span class="brand-text">
+            <span class="brand-kicker">Template Base</span>
+            <span class="brand-name" id="brandName"></span>
+          </span>
+        </a>
+
+        <nav>
+          <a href="#services">Serviços</a>
+          <a href="#booking">Marcações</a>
+          <a href="#about">Sobre nós</a>
+          <a href="#contact">Contactos</a>
+          <a class="btn btn-primary" id="navWhatsapp" target="_blank" rel="noreferrer">WhatsApp</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" id="heroSection">
+        <div class="container hero-inner">
+          <div>
+            <div class="hero-kicker">Aqui entra o nome / posicionamento do negócio</div>
+            <h1 class="hero-title" id="heroTitle"></h1>
+            <p class="hero-copy" id="heroCopy"></p>
+            <div class="hero-note">Aqui você colocaria a foto principal da barbearia e o botão real de WhatsApp.</div>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" id="heroWhatsapp" target="_blank" rel="noreferrer">Marcar por WhatsApp</a>
+              <a class="btn btn-secondary" href="#booking">Ver formulário</a>
+            </div>
+          </div>
+
+          <aside class="hero-side">
+            <h2 class="hero-side-title">Exemplo do que o cliente veria</h2>
+            <p class="hero-side-copy">
+              Esta área serve para mostrar rapidamente contacto, horário, localização e como funcionaria a marcação no site.
+            </p>
+
+            <div class="info-list">
+              <div class="info-item">
+                <span class="info-label">Telefone</span>
+                <span class="info-value" id="phoneDisplay"></span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Horário</span>
+                <span class="info-value" id="openingHours"></span>
+              </div>
+              <div class="info-item">
+                <span class="info-label">Localização</span>
+                <span class="info-value" id="locationShort"></span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="services">
+        <div class="container">
+          <div class="section-kicker">Serviços</div>
+          <h2 class="section-title">Aqui entrariam os serviços principais da barbearia.</h2>
+          <p class="section-copy">
+            Você pode trocar os nomes, preços e descrições abaixo para adaptar rapidamente o mockup a qualquer cliente.
+          </p>
+
+          <div class="services-grid" id="servicesGrid"></div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="container grid-2">
+          <article class="card">
+            <div class="section-kicker">Sobre nós</div>
+            <h2 class="section-title" id="aboutTitle"></h2>
+            <p class="section-copy" id="aboutText"></p>
+          </article>
+
+          <article class="card">
+            <div class="section-kicker">O que pode ser personalizado</div>
+            <p class="card-text">
+              Aqui você pode explicar ao cliente que o site final pode ter fotos reais, textos próprios, identidade da marca,
+              integração com WhatsApp, formulário, mapa, preços e qualquer outro detalhe importante.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="gallery">
+        <div class="container">
+          <div class="section-kicker">Galeria</div>
+          <h2 class="section-title">Aqui entrariam fotos reais do espaço, equipa ou serviços.</h2>
+          <p class="section-copy">
+            Neste template as imagens são genéricas, mas no cliente final você pode substituir por fotos reais do negócio.
+          </p>
+
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+      </section>
+
+      <section id="testimonials">
+        <div class="container">
+          <div class="section-kicker">Testemunhos</div>
+          <h2 class="section-title">Aqui entrariam avaliações ou feedback de clientes.</h2>
+          <div class="testimonials-grid" id="testimonialsGrid"></div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <div class="container">
+          <div class="section-kicker">Preços</div>
+          <h2 class="section-title">Aqui você pode mostrar serviços e valores de forma clara.</h2>
+          <p class="section-copy">
+            Os preços são exemplos. Troque por preços reais, por “a partir de”, ou remova esta seção se o cliente preferir.
+          </p>
+          <div class="pricing-grid" id="pricingGrid"></div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <div class="container">
+          <div class="section-kicker">FAQ</div>
+          <h2 class="section-title">Perguntas frequentes que ajudam a reduzir dúvidas.</h2>
+          <div class="faq-list" id="faqList"></div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container contact-grid">
+          <article class="card">
+            <div class="section-kicker">Localização</div>
+            <h2 class="section-title">Aqui entraria o Google Maps do negócio.</h2>
+            <p class="section-copy" id="addressText"></p>
+            <div class="map-wrap">
+              <iframe id="mapsFrame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </article>
+
+          <article class="card" id="booking">
+            <div class="section-kicker">Formulário</div>
+            <h2 class="section-title">Aqui o cliente poderia pedir uma marcação.</h2>
+            <p class="section-copy">
+              Nesta versão o formulário abre o WhatsApp com a mensagem já preenchida. No site final, também pode enviar por email.
+            </p>
+
+            <form class="booking-form" id="bookingForm">
+              <div class="field">
+                <label for="name">Nome</label>
+                <input id="name" type="text" placeholder="Nome do cliente" required />
+              </div>
+
+              <div class="field">
+                <label for="phone">Telefone</label>
+                <input id="phone" type="text" placeholder="Contacto do cliente" />
+              </div>
+
+              <div class="field">
+                <label for="service">Serviço</label>
+                <select id="service"></select>
+              </div>
+
+              <div class="field">
+                <label for="date">Data pretendida</label>
+                <input id="date" type="text" placeholder="Ex: sexta às 15h" />
+              </div>
+
+              <div class="field">
+                <label for="message">Observações</label>
+                <textarea id="message" placeholder="Informações adicionais"></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Enviar por WhatsApp</button>
+                <a class="btn btn-secondary" id="callButton">Ligar agora</a>
+              </div>
+              <div class="helper">Você pode manter este formulário só como exemplo visual ou ligar depois a email/CRM.</div>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="cta-box">
+            <div>
+              <h2 class="cta-title">Aqui entraria o CTA final para marcações.</h2>
+              <p class="cta-copy">
+                Exemplo: “Fale connosco no WhatsApp e marque o seu horário em poucos segundos.”
+              </p>
+            </div>
+            <a class="btn btn-primary" id="footerWhatsapp" target="_blank" rel="noreferrer">Falar no WhatsApp</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <a class="floating-whatsapp" id="floatingWhatsapp" target="_blank" rel="noreferrer" aria-label="Abrir WhatsApp">✆</a>
+
+    <footer>
+      <div class="container footer-inner">
+        <span>Template base de barbearia para apresentação comercial.</span>
+        <span id="footerBusinessName"></span>
+      </div>
+    </footer>
+
+    <script>
+      const brandName = document.getElementById("brandName");
+      const brandLogo = document.getElementById("brandLogo");
+      const heroTitle = document.getElementById("heroTitle");
+      const heroCopy = document.getElementById("heroCopy");
+      const phoneDisplay = document.getElementById("phoneDisplay");
+      const openingHours = document.getElementById("openingHours");
+      const locationShort = document.getElementById("locationShort");
+      const aboutTitle = document.getElementById("aboutTitle");
+      const aboutText = document.getElementById("aboutText");
+      const servicesGrid = document.getElementById("servicesGrid");
+      const galleryGrid = document.getElementById("galleryGrid");
+      const testimonialsGrid = document.getElementById("testimonialsGrid");
+      const pricingGrid = document.getElementById("pricingGrid");
+      const faqList = document.getElementById("faqList");
+      const addressText = document.getElementById("addressText");
+      const mapsFrame = document.getElementById("mapsFrame");
+      const serviceSelect = document.getElementById("service");
+      const footerBusinessName = document.getElementById("footerBusinessName");
+      const heroSection = document.getElementById("heroSection");
+
+      const whatsappLink = `https://wa.me/${businessData.whatsappRaw}?text=${encodeURIComponent(businessData.whatsappMessage)}`;
+      const telLink = `tel:+${businessData.phoneRaw}`;
+
+      document.documentElement.style.setProperty("--hero-image", `url('${businessData.heroImage}')`);
+
+      brandName.textContent = businessData.businessName;
+      brandLogo.src = businessData.logoUrl;
+      heroTitle.textContent = businessData.businessName;
+      heroCopy.textContent = businessData.businessShortDescription;
+      phoneDisplay.textContent = businessData.phoneDisplay;
+      openingHours.textContent = businessData.openingHours;
+      locationShort.textContent = businessData.locationShort;
+      aboutTitle.textContent = businessData.aboutTitle;
+      aboutText.textContent = businessData.aboutText;
+      addressText.textContent = businessData.address;
+      mapsFrame.src = businessData.mapsEmbed;
+      footerBusinessName.textContent = businessData.businessName;
+
+      ["navWhatsapp", "heroWhatsapp", "footerWhatsapp", "floatingWhatsapp"].forEach((id) => {
+        const el = document.getElementById(id);
+        el.href = whatsappLink;
+      });
+
+      document.getElementById("callButton").href = telLink;
+
+      businessData.services.forEach((service) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="section-kicker">Serviço</div>
+          <h3 class="card-title">${service.name}</h3>
+          <div class="service-price">${service.price}</div>
+          <p class="card-text">${service.description}</p>
+        `;
+        servicesGrid.appendChild(card);
+
+        const option = document.createElement("option");
+        option.value = service.name;
+        option.textContent = service.name;
+        serviceSelect.appendChild(option);
+      });
+
+      const placeholderOption = document.createElement("option");
+      placeholderOption.value = "";
+      placeholderOption.textContent = "Selecionar serviço";
+      placeholderOption.selected = true;
+      placeholderOption.disabled = true;
+      serviceSelect.insertBefore(placeholderOption, serviceSelect.firstChild);
+
+      businessData.gallery.forEach((imageUrl, index) => {
+        const card = document.createElement("article");
+        card.className = "card gallery-card";
+        card.innerHTML = `<img src="${imageUrl}" alt="Imagem exemplo ${index + 1}" />`;
+        galleryGrid.appendChild(card);
+      });
+
+      businessData.testimonials.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="stars">${item.stars}</div>
+          <p class="card-text" style="margin-top: 14px;">“${item.text}”</p>
+          <div class="testimonial-name">${item.name}</div>
+        `;
+        testimonialsGrid.appendChild(card);
+      });
+
+      businessData.pricingPlans.forEach((plan) => {
+        const card = document.createElement("article");
+        card.className = "card price-card";
+        card.innerHTML = `
+          <div class="price-badge">${plan.label}</div>
+          <h3 class="card-title">${plan.title}</h3>
+          <div class="price-value">${plan.price}</div>
+          <ul class="price-list">
+            ${plan.items.map((item) => `<li>• ${item}</li>`).join("")}
+          </ul>
+        `;
+        pricingGrid.appendChild(card);
+      });
+
+      businessData.faqs.forEach((faq, index) => {
+        const item = document.createElement("div");
+        item.className = "faq-item";
+        item.innerHTML = `
+          <button class="faq-question" type="button">
+            <span>${faq.question}</span>
+            <span>${index === 0 ? "−" : "+"}</span>
+          </button>
+          <div class="faq-answer">${faq.answer}</div>
+        `;
+        if (index === 0) item.classList.add("active");
+        faqList.appendChild(item);
+      });
+
+      document.querySelectorAll(".faq-question").forEach((button) => {
+        button.addEventListener("click", () => {
+          const item = button.parentElement;
+          const isActive = item.classList.contains("active");
+
+          document.querySelectorAll(".faq-item").forEach((faqItem) => {
+            faqItem.classList.remove("active");
+            faqItem.querySelector(".faq-question span:last-child").textContent = "+";
+          });
+
+          if (!isActive) {
+            item.classList.add("active");
+            button.querySelector("span:last-child").textContent = "−";
+          }
+        });
+      });
+
+      document.getElementById("bookingForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const service = document.getElementById("service").value.trim();
+        const date = document.getElementById("date").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        const composedMessage = [
+          businessData.whatsappMessage,
+          name ? `Nome: ${name}` : "",
+          phone ? `Telefone: ${phone}` : "",
+          service ? `Serviço: ${service}` : "",
+          date ? `Data pretendida: ${date}` : "",
+          message ? `Observações: ${message}` : ""
+        ]
+          .filter(Boolean)
+          .join("\n");
+
+        const formWhatsappLink = `https://wa.me/${businessData.whatsappRaw}?text=${encodeURIComponent(composedMessage)}`;
+        window.open(formWhatsappLink, "_blank", "noopener,noreferrer");
+      });
+    </script>
+  </body>
+</html>
